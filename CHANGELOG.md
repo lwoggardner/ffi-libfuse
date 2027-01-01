@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.5.0](https://github.com/lwoggardner/ffi-libfuse/compare/v0.4.4...v0.5.0) (2027-01-01)
+
+
+### ⚠ BREAKING CHANGES
+
+* Ruby versions before 3.3 are no longer supported
+
+### Features
+
+* require Ruby 3.3+ ([a2da3c8](https://github.com/lwoggardner/ffi-libfuse/commit/a2da3c85ae4c43b0dbfa1bb6e67fd4a341c683d8))
+
+
+### Bug Fixes
+
+* FFI::Stat file type predicates compare all S_IFMT bits ([7bba4f9](https://github.com/lwoggardner/ffi-libfuse/commit/7bba4f912582d3ebb18305d6dfabd59842933e64))
+* fuse_main returns 1 when option parsing fails ([8d221ae](https://github.com/lwoggardner/ffi-libfuse/commit/8d221ae9234df57c88980f2eda0858a4035bf737))
+* support libfuse 3.17+ and Ubuntu 26.04 ([f626ab5](https://github.com/lwoggardner/ffi-libfuse/commit/f626ab5a3e817b08272565a7dfe6265fea0acd44))
+* VirtualDir updates mtime and ctime when entries change ([6d1c7b0](https://github.com/lwoggardner/ffi-libfuse/commit/6d1c7b0aa85b26acef0072b2bd285f4cde8f9ebe)), closes [#37](https://github.com/lwoggardner/ffi-libfuse/issues/37)
+
 ## [0.4.4](https://github.com/lwoggardner/ffi-libfuse/compare/v0.4.3...v0.4.4) (2024-12-29)
 
 
