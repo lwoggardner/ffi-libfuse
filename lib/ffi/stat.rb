@@ -141,12 +141,17 @@ module FFI
       fill(mode: mode & (~mask), **overrides)
     end
 
+    # @return [Integer] the file type bits of mode (one of the S_IFxxx constants)
+    def file_type
+      mode & S_IFMT
+    end
+
     def file?
-      mode.anybits?(S_IFREG)
+      file_type == S_IFREG
     end
 
     def directory?
-      mode.anybits?(S_IFDIR)
+      file_type == S_IFDIR
     end
 
     def setuid?
@@ -162,7 +167,7 @@ module FFI
     end
 
     def symlink?
-      mode.anybits?(S_IFLNK)
+      file_type == S_IFLNK
     end
 
     class << self
