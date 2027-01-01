@@ -27,7 +27,7 @@ jobs:
       GIT_BASE_REF: ${{ github.base_ref || 'undefined' }}
       BUNDLE_PATH: vendor/bundle.alpine
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
         with:
           ref: ${{ env.GIT_REF }}
       - name: Setup Alpine Linux
@@ -60,7 +60,7 @@ jobs:
 
     strategy:
       matrix:
-        ruby-version: ['2.7','3.2','3.3']
+        ruby-version: ['3.3','3.4','4.0','4.1']
         os: ['ubuntu-latest','ubuntu-24.04'] # mac-os when/if Macfuse can be deployed on CI images
         fuse_pkg: ['fuse','fuse3']
 
@@ -70,7 +70,7 @@ jobs:
       GIT_REF: ${{ inputs.ref || github.ref }}
       GIT_BASE_REF: ${{ github.base_ref || 'undefined' }}
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
         with:
           ref: ${{ env.GIT_REF }}
       - name: Preinstall
