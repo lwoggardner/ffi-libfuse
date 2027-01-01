@@ -27,6 +27,7 @@ module FFI
   module GNUExtensions
     if FFI::Platform::IS_GNU
       extend FFI::Library
+
       ffi_lib(%w[libdl.so libdl.so.2].flat_map { |l| [l, "#{FFI::Platform::NAME}-gnu/#{l}"] })
 
       # @!method dlopen(library,type)
@@ -52,7 +53,7 @@ module FFI
       end
 
       # @!visibility private
-      # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity, Metrics/MethodLength
+      # rubocop:disable-next Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity, Metrics/MethodLength
       def attach_function(name, func, args, returns = nil, options = nil)
         versions = options.delete(:versions) if options.is_a?(Hash)
 
@@ -81,7 +82,7 @@ module FFI
         ret_type = find_type(ret_type)
 
         invoker =
-          if arg_types.length.positive? && arg_types[arg_types.length - 1] == FFI::NativeType::VARARGS
+          if arg_types.length.positive? && arg_types[-1] == FFI::NativeType::VARARGS
             VariadicInvoker.new(function, arg_types, ret_type, opts)
           else
             Function.new(ret_type, arg_types, function, opts)
@@ -89,7 +90,6 @@ module FFI
         invoker.attach(self, mname.to_s)
         invoker
       end
-      # rubocop:enable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity, Metrics/MethodLength
 
       # use dlvsym to find a function address
       # @param [String|Symbol] cname the function name

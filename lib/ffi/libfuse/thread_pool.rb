@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require 'set'
-
 module FFI
   module Libfuse
     # A self-expanding and self-limiting ThreadPool

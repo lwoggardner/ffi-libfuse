@@ -11,6 +11,7 @@ module FFI
       class MappedDir
         include MappedFiles
         include Utils
+
         attr_accessor :stat
 
         # @!method entries

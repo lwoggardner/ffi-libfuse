@@ -40,6 +40,7 @@ module FFI
     class FuseFileInfo
       # This uses a struct wrapper as references can be null
       include(StructWrapper)
+
       native_struct(NativeFuseFileInfo)
 
       if FUSE_MAJOR_VERSION == 2

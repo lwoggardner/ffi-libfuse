@@ -11,6 +11,7 @@ module FFI
     # @see get
     class FuseContext < FFI::Struct
       include FFI::Accessors
+
       base = { fuse: :fuse, uid: :uid_t, gid: :gid_t, pid: :pid_t, private_data: RubyObject }
       base[:umask] = :mode_t if FUSE_VERSION >= 28
       layout base

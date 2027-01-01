@@ -23,7 +23,7 @@ class PassThroughFS < FFI::Libfuse::Filesystem::PassThroughDir
 
   def fuse_configure
     self.base_dir ||= Dir.pwd
-    warn "Using #{self.base_dir} as base directory for file operations" if debug?
+    warn "Using #{base_dir} as base directory for file operations" if debug?
   end
 end
 

@@ -35,6 +35,7 @@ module FFI
       # DataConverter for Hash<String,Integer> to Opt[] required by fuse_parse_opt
       module OptList
         extend FFI::DataConverter
+
         native_type FFI::Type::POINTER
 
         class << self

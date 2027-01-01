@@ -246,7 +246,7 @@ module FFI
       ).freeze
 
       # Help text
-      HELP = <<~END_HELP
+      HELP = <<~END_HELP.freeze
         #{name} options:
             -o max_threads         maximum number of worker threads
       END_HELP

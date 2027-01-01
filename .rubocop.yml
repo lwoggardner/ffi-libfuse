@@ -43,3 +43,14 @@ Metrics/PerceivedComplexity:
 # We use @!method in empty classes to document ffi functions
 Lint/EmptyClass:
   AllowComments: true
+
+# Public API / FFI DataConverter names that return booleans
+Naming/PredicateMethod:
+  AllowedMethods: [from_native, fill, use_ino, fuse_process]
+
+# Keep named arguments, they are documented with @param and show in the yard API docs
+Style/ArgumentsForwarding:
+  UseAnonymousForwarding: false
+
+Naming/BlockForwarding:
+  EnforcedStyle: explicit

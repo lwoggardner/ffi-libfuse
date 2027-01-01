@@ -10,6 +10,7 @@ module FFI
           attr_accessor :target
 
           include VirtualNode
+
           def initialize(accounting: nil)
             @target = target
             super

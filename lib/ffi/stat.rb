@@ -10,6 +10,7 @@ module FFI
     include StructWrapper
 
     extend FFI::Library
+
     ffi_lib FFI::Library::LIBC
 
     # stat/native will attach functions to Stat
@@ -141,27 +142,27 @@ module FFI
     end
 
     def file?
-      mode & S_IFREG != 0
+      mode.anybits?(S_IFREG)
     end
 
     def directory?
-      mode & S_IFDIR != 0
+      mode.anybits?(S_IFDIR)
     end
 
     def setuid?
-      mode & S_ISUID != 0
+      mode.anybits?(S_ISUID)
     end
 
     def setgid?
-      mode & S_ISGID != 0
+      mode.anybits?(S_ISGID)
     end
 
     def sticky?
-      mode & S_ISVTX != 0
+      mode.anybits?(S_ISVTX)
     end
 
     def symlink?
-      mode & S_IFLNK != 0
+      mode.anybits?(S_IFLNK)
     end
 
     class << self

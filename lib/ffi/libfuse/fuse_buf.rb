@@ -28,6 +28,7 @@ module FFI
       end
 
       include StructWrapper
+
       native_struct(Native)
 
       ffi_attr_reader(:mem, :fd, :pos)

@@ -116,7 +116,7 @@ module FFI
                  n: Time.now.strftime(strftime),
                  t: Thread.current.name || Thread.current,
                  m: fuse_method,
-                 a: args.map(&:to_s).join(','),
+                 a: args.map(&:to_s).join(','), # rubocop:disable Style/MapJoin -- keep Array#to_s, not flatten
                  r: result)
         end
 
