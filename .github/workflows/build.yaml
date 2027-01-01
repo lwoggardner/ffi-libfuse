@@ -20,7 +20,8 @@ jobs:
     strategy:
       matrix:
         fuse_pkg: ['fuse','fuse3']
-    runs-on: ubuntu-latest
+    # jirutka/setup-alpine fails with the sudo in Ubuntu 26.04 (ubuntu-latest), https://github.com/jirutka/setup-alpine/issues/39
+    runs-on: ubuntu-24.04
     env:
       TERM: color # Pretty spec output
       GIT_REF: ${{ inputs.ref || github.ref }}
