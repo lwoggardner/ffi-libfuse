@@ -269,12 +269,12 @@ module FFI
           end
 
           # Set extended attributes via super as per {Ruby#setxattr}
-          def setxattr(path, name, data, _size, flags)
+          def setxattr(path, name, data, size, flags)
             raise Errno::ENOTSUP unless defined?(super)
 
-            # fuse converts the void* data buffer to a const char* null terminated string
-            # which libfuse reads directly, so size is irrelevant
-            super(path, name, data, flags)
+            # data is not NUL-terminated, read exactly size bytes
+            value = size.zero? ? ''.b : data.read_bytes(size)
+            super(path, name, value, flags)
           end
 
           # Get extended attributes via super as per {Ruby#getxattr}
@@ -541,7 +541,7 @@ module FFI
         #  Set extended attribute
         #  @param [String] path
         #  @param [String] name
-        #  @param [String] data
+        #  @param [String] data the value as a binary (ASCII-8BIT) String of exactly the given size
         #  @param [Symbol|Integer] flags 0, :xattr_create, :xattr_replace
         #  @return [void]
         #  @raise [Errno::EEXIST] for :xattr_create and name already exists

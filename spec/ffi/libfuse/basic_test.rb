@@ -5,6 +5,13 @@ require_relative '../../fuse_helper'
 require_relative 'mock_fs'
 require 'sys/filesystem'
 
+# setxattr(2) with the Linux signature, to set a value of exact bytes
+module LibCXattr
+  extend FFI::Library
+  ffi_lib FFI::Library::LIBC
+  attach_function :setxattr, %i[string string pointer size_t int], :int
+end
+
 # These test that
 # * FFI::Libfuse structs are correctly mapped
 # * We understand how Fuse maps file operations to filesystem callbacks
@@ -283,6 +290,23 @@ describe "MockFS #{FFI::Libfuse::FUSE_VERSION}" do
         expect(results.blocks_free).must_equal(8888)
         expect(results.files).must_equal(6000)
         expect(results.files_available).must_equal(5555)
+      end
+    end
+  end
+
+  describe 'extended attributes' do
+    it 'should set extended attributes as size bytes' do
+      skip 'MacOS setxattr has a different signature' if mac_fuse?
+
+      value = "bin\0ary".b
+      mock_fs.paths = { '/testFile' => stat_as_file }
+      mock_fs.expect(:setxattr, 0) do |path, name, data, size, _flags|
+        path == '/testFile' && name == 'user.test' && data.read_bytes(size) == value
+      end
+
+      with_fuse(mock_fs) do |mountpoint|
+        res = LibCXattr.setxattr("#{mountpoint}/testFile", 'user.test', value, value.bytesize, 0)
+        raise SystemCallError.new('setxattr', FFI::LastError.error) unless res.zero?
       end
     end
   end
