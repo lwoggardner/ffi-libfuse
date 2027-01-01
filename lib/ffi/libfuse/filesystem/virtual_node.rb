@@ -42,7 +42,7 @@ module FFI
             atime, mtime = Stat::TimeSpec.fill_times(atime[0, 2], 2).map(&:time) if atime.is_a?(Array)
             virtual_stat[:atime] = atime if atime
             virtual_stat[:mtime] = mtime if mtime
-            virtual_stat[:ctime] = mtime if mtime
+            virtual_stat[:ctime] = Time.now
           end
 
           def chmod(path, mode, *args)

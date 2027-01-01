@@ -361,6 +361,8 @@ module FFI
         #
         # If the path is not our entry, the callback is passed on to the sub filesystem entry with the remaining path
         #
+        # If a block is given and the path is our entry, {#touch_dir} is called after the block returns normally
+        #
         # If the path is our entry, but not block is provided, the callback is passed to our entry with a path of '/'
         #
         # @param [Symbol] callback a FUSE Callback
@@ -381,13 +383,28 @@ module FFI
           entry_key, next_path = entry_path(path)
           our_entry = root?(next_path)
 
-          return yield entry_key, entries[entry_key] if block_given? && our_entry
+          if block_given? && our_entry
+            # the block handles an entry in this directory, ie changes our entries
+            return (yield entry_key, entries[entry_key]).tap { touch_dir }
+          end
 
           # Pass to our entry
           args.send(next_arg_method, next_path)
 
           notdir = Errno::ENOTDIR unless our_entry
           entry_send(entries[entry_key], callback, *args, notsup: notsup, notdir: notdir, &block)
+        end
+
+        # Records a change to {#entries} by setting this directory's mtime and ctime to now
+        #
+        # Called from {#path_method} when a callback changes {#entries}. Subclasses that change {#entries}
+        # by other means should call this too, so that clients caching by directory attributes (eg NFS) see the change.
+        # @return [void]
+        def touch_dir(now = Time.now)
+          return unless virtual_stat
+
+          virtual_stat[:mtime] = now
+          virtual_stat[:ctime] = now
         end
 
         private
