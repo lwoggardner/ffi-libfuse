@@ -14,7 +14,8 @@ module FFI
       when 'x86_64-darwin'
         %w[libfuse.2.dylib]
       else
-        %w[libfuse3.so.3 libfuse.so.2]
+        # libfuse3.so.4 from 3.17.1 (ABI restored to 3.10, soname bumped)
+        %w[libfuse3.so.4 libfuse3.so.3 libfuse.so.2]
       end
     # The fuse library to load from 'LIBFUSE' environment variable if set, otherwise prefer Fuse3 over Fuse2
     LIBFUSE = ENV.fetch('LIBFUSE', libs)

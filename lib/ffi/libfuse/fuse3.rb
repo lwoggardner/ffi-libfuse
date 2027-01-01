@@ -19,8 +19,25 @@ module FFI
     attach_function :fuse_lib_help, [FuseArgs.by_ref], :void
     attach_function :fuse_pkgversion, [], :string
     attach_function :fuse_lowlevel_version, [], :void
-    attach_function :fuse_new3,
-                    :fuse_new, [FuseArgs.by_ref, FuseOperations.by_ref, :size_t, RubyObject], :fuse
+    # From 3.17 fuse_new() is an inline function in fuse.h that calls _fuse_new_31() with a struct libfuse_version.
+    # The exported fuse_new symbols are only non-default versions (fuse_new@FUSE_3.0, fuse_new@FUSE_3.1)
+    # which dlsym cannot find.
+    # A NULL version pointer would segfault, so we pass a zeroed struct (uint32 major, minor, hotfix, padding).
+    # This is what the ABI compat fuse_new@FUSE_3.1 itself does ("unknown version").
+    begin
+      attach_function :_fuse_new_31, [FuseArgs.by_ref, FuseOperations.by_ref, :size_t, :pointer, RubyObject], :fuse # rubocop:disable Naming/VariableNumber
+
+      # @!visibility private
+      LIBFUSE_VERSION_UNKNOWN = FFI::MemoryPointer.new(:uint32, 4)
+
+      def self.fuse_new3(args, ops, size, private_data)
+        _fuse_new_31(args, ops, size, LIBFUSE_VERSION_UNKNOWN, private_data)
+      end
+    rescue FFI::NotFoundError
+      # Before 3.17
+      attach_function :fuse_new3,
+                      :fuse_new, [FuseArgs.by_ref, FuseOperations.by_ref, :size_t, RubyObject], :fuse
+    end
     attach_function :fuse_mount3, :fuse_mount, %i[fuse string], :int
     attach_function :fuse_loop_mt3,
                     :fuse_loop_mt, [:fuse, FuseLoopConfig.by_ref], :int, blocking: true
