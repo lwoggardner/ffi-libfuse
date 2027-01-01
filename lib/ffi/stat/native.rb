@@ -59,8 +59,8 @@ module FFI
                :st_blksize,   :blksize_t,
                :st_flags,     :uint32,
                :st_gen,       :uint32,
-               :st_lspare,     :int32,
-               :st_gspare,     :int64
+               :st_lspare, :int32,
+               :st_gspare, :int64
 
         begin
           # TODO: these functions are deprecated, but at least on Cataline -> Monterey the old stat functions

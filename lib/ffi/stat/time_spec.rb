@@ -33,7 +33,7 @@ module FFI
           return times unless times.size < size
           return Array.new(size, now) if times.empty?
 
-          times.dup.fill(omit, times.size..size - times.size) if times.size < size
+          times.dup.fill(omit, times.size..(size - times.size)) if times.size < size
         end
       end
 

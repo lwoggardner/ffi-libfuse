@@ -6,6 +6,7 @@ module FFI
   # @see makedev(3)
   module Device
     extend FFI::Library
+
     ffi_lib FFI::Library::LIBC
 
     prefix = FFI::Platform::IS_GNU ? 'gnu_dev_' : ''
@@ -28,7 +29,7 @@ module FFI
   rescue FFI::NotFoundError
 
     class << self
-      # rubocop:disable Naming/MethodParameterName
+      # rubocop:disable-next Naming/MethodParameterName
       case RUBY_PLATFORM
       when 'x86_64-darwin'
         # From https://github.com/golang/go/issues/8106 these functions are not defined on Darwin.
@@ -73,7 +74,6 @@ module FFI
       else
         raise
       end
-      # rubocop:enable Naming/MethodParameterName
     end
   end
 end

@@ -18,6 +18,7 @@ module FFI
     # @see https://libfuse.github.io/doxygen/poll_8c.html
     class FusePollHandle
       extend FFI::DataConverter
+
       native_type :pointer
 
       class << self

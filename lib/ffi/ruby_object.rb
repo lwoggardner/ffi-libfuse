@@ -16,6 +16,7 @@ module FFI
     # @!visibility private
     class CastAsInt
       include DataConverter
+
       attr_reader :native_type
 
       def initialize(int_type)
@@ -38,9 +39,10 @@ module FFI
     end
 
     extend FFI::DataConverter
+
     native_type FFI::Type::POINTER
 
-    # rubocop:disable Lint/HashCompareByIdentity
+    # rubocop:disable-next Lint/HashCompareByIdentity
     class << self
       # Store a ruby object reference in an integer type
       # @param [FFI::Type] int_type
@@ -93,6 +95,5 @@ module FFI
         [ptr, obj]
       end
     end
-    # rubocop:enable Lint/HashCompareByIdentity
   end
 end

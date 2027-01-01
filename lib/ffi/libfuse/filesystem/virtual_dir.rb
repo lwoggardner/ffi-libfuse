@@ -85,7 +85,7 @@ module FFI
         # @return [Object] the result of {#path_method} for all other paths
         # @return [nil] for sub-filesystems that do not implement this callback or raise ENOTSUP or ENOSYS
         def opendir(path, ffi)
-          return (ffi.fh = self) if root?(path)
+          return ffi.fh = self if root?(path)
 
           path_method(__method__, path, ffi, notsup: nil)
         end
@@ -420,7 +420,7 @@ module FFI
 
           return [path[1..], '/'] unless sep_index
 
-          [path[1..sep_index - 1], path[sep_index..]]
+          [path[1..(sep_index - 1)], path[sep_index..]]
         end
 
         def entry_fuse_respond_to?(entry_fs, method)

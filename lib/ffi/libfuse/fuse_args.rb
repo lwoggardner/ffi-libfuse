@@ -134,10 +134,10 @@ module FFI
         self
       end
 
-      private
-
       # Valid return values from parse! block
       FUSE_OPT_PROC_RETURN = { error: -1, keep: 1, handled: 0, discard: 0 }.freeze
+
+      private
 
       ffi_attr_reader(:argc, :allocated?)
 
@@ -171,7 +171,7 @@ module FFI
         warn "FuseOptProc error - Unknown result  #{e.key}"
         FUSE_OPT_PROC_RETURN.fetch(:error)
       rescue Error => e
-        warn "#{e.message}: #{args.select { |k, _v| %i[key value].include?(k) }}\n#{argv}"
+        warn "#{e.message}: #{args.slice(:key, :value)}\n#{argv}"
         FUSE_OPT_PROC_RETURN.fetch(:error)
       rescue StandardError, ScriptError => e
         warn "FuseOptProc error - #{e.class.name}:#{e.message}\n\t#{e.backtrace.join("\n\t")}"

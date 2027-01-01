@@ -2,7 +2,6 @@
 
 require_relative 'safe'
 require_relative 'debug'
-require 'set'
 
 module FFI
   module Libfuse

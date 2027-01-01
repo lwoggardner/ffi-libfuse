@@ -87,7 +87,7 @@ module FFI
         if mac_fuse?
           system("diskutil unmount force #{mnt} >/dev/null 2>&1")
         else
-          system("fusermount#{FUSE_MAJOR_VERSION == 3 ? '3' : ''} -zu #{mnt} >/dev/null 2>&1")
+          system("fusermount#{'3' if FUSE_MAJOR_VERSION == 3} -zu #{mnt} >/dev/null 2>&1")
         end
       end
 

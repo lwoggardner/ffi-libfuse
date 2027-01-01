@@ -78,6 +78,7 @@ module FFI
     ffi_attr_accessor(**members.grep(/^f_/).to_h { |m| [m[2..].to_sym, m] })
 
     extend FFI::Library
+
     ffi_lib FFI::Library::LIBC
 
     attach_function :native_statvfs, :statvfs, [:string, by_ref], :int

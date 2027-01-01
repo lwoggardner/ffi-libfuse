@@ -8,6 +8,7 @@ module FFI
     # Enum definitions associated with Flock
     module Enums
       extend FFI::Library
+
       seek_whence = %i[seek_set seek_cur seek_end seek_data seek_hole]
       SeekWhenceShort = enum :short, seek_whence
       SeekWhence = enum :int, seek_whence

@@ -4,6 +4,7 @@ module FFI
   # Converter generator for different sizes ints as boolean
   class BooleanInt
     include DataConverter
+
     attr_reader :native_type
 
     def initialize(int_type)

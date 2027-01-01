@@ -10,7 +10,7 @@ module FFI
         OPTIONS = { 'max_space=' => :max_space, 'max_nodes=' => :max_nodes }.freeze
 
         HELP =
-          <<~END_HELP
+          <<~END_HELP.freeze
             #{name} options:
                 -o max_space=<int>     maximum space consumed by files, --ve will always show free space
                 -o max_nodes=<int>     maximum number of files and directories, -ve will always show free nodes
