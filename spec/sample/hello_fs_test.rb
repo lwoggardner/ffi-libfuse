@@ -24,4 +24,10 @@ describe 'HelloFS' do
     expect(status).must_equal(0,"Expected 0 status. Errors...\n#{act_stderr}")
   end
 
+  it 'exits with status 1 on invalid options' do
+    _act_stdout, act_stderr, status = run_filesystem(fs, '-o', 'subject=X')
+    expect(act_stderr).must_match(/subject option must be at least 2 characters/)
+    expect(act_stderr).wont_match(/NoMethodError/)
+    expect(status).must_equal(1, "Expected 1 status. Errors...\n#{act_stderr}")
+  end
 end

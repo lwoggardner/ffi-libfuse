@@ -25,6 +25,7 @@ module FFI
         # Main function of FUSE
         #
         # - parses command line options - see {fuse_parse_cmdline}
+        # - returns 1 if command line options are not successfully parsed
         # - calls {#fuse_configure} if implemented by operations
         # - creates a fuse handle see {fuse_create}
         # - returns 0 if help or version options were processed (ie after all messages have been printed by libfuse)
@@ -44,6 +45,7 @@ module FFI
         # @return [Integer] suitable for process exit code
         def fuse_main(*argv, operations:, args: argv.any? ? argv : default_args, private_data: nil)
           run_args = fuse_parse_cmdline(args: args, handler: operations)
+          return 1 unless run_args
 
           fuse_args = run_args.delete(:args)
           mountpoint = run_args.delete(:mountpoint)
