@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.1](https://github.com/lwoggardner/ffi-libfuse/compare/v0.5.0...v0.5.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* setxattr reads exactly size bytes of the value ([#41](https://github.com/lwoggardner/ffi-libfuse/issues/41)) ([837f85b](https://github.com/lwoggardner/ffi-libfuse/commit/837f85b0674452439694638d02c57dada6e5a22d))
+
 ## [0.5.0](https://github.com/lwoggardner/ffi-libfuse/compare/v0.4.4...v0.5.0) (2027-01-01)
 
 
