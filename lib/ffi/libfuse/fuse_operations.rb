@@ -418,14 +418,14 @@ module FFI
       #  Set extended attributes
       #  @param [String] path
       #  @param [String] name
-      #  @param [String] data
-      #  @param [Integer] size
+      #  @param [FFI::Pointer] data the value, which is not NUL-terminated and must be read as exactly size bytes
+      #  @param [Integer] size number of bytes in data
       #  @param [Symbol|Integer] flags (:xattr_create or :xattr_replace)
       #  @return [Integer] 0 for success or -ve errno
       #  @see setxattr(2)
 
       # int (*setxattr) (const char *, const char *, const char *, size_t, int);
-      op[:setxattr] = %i[string string size_t xattr]
+      op[:setxattr] = %i[string pointer size_t xattr]
 
       # @!method getxattr(path,name,buf,size)
       #  @abstract
